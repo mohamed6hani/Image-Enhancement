@@ -60,12 +60,15 @@ class EnhanceTests(unittest.TestCase):
     def test_bad_options_are_refused(self):
         broken = self.folder / "broken.png"
         broken.write_text("not a picture")
+        blocked = self.folder / "blocked.png"  # a folder, so nothing can be saved here
+        blocked.mkdir()
         for arguments in (
             ("missing.png", self.folder / "out.png"),
             (self.picture, self.picture),
             (self.picture, self.folder / "out.mp4"),
             (self.picture, self.folder / "nowhere" / "out.png"),
             (broken, self.folder / "out.png", "--step", "denoise"),
+            (self.picture, blocked, "--step", "denoise"),
         ):
             with self.subTest(arguments), self.assertRaises(SystemExit):
                 self.run_command(*arguments)

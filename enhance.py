@@ -93,7 +93,8 @@ def main():
         parser.error("--frame cannot be negative")
     try:
         result = STEPS[options.step](load(options.source, options.frame))
-        cv2.imwrite(str(options.target), result)
+        if not cv2.imwrite(str(options.target), result):
+            raise ValueError(f"Could not save {options.target}")
     except (ValueError, OSError) as error:
         parser.error(str(error))
     print(f"Saved {options.target}")
